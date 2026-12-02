@@ -34,8 +34,9 @@ services:
         generateValue: true
       - key: JWT_ALGORITHM
         value: HS256
+      # 7 days. No refresh-token flow yet, so this is the whole session length.
       - key: ACCESS_TOKEN_EXPIRE_MINUTES
-        value: "60"
+        value: "10080"
       # Set once the Vercel deploy exists — see the README's Deployment section for the
       # chicken-and-egg order this has to happen in.
       - key: FRONTEND_URL
