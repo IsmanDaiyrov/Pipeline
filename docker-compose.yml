@@ -1,3 +1,7 @@
+# Pinned so the project (and its job-tracker_postgres_data volume) doesn't change
+# with the folder name — the folder was renamed from job-tracker to Pipeline.
+name: job-tracker
+
 services:
   postgres:
     image: postgres:16-alpine
