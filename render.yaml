@@ -1,6 +1,10 @@
+# No `plan:` on either resource on purpose: when it's omitted, Render keeps an
+# existing resource's current plan, so plans are managed in the dashboard. A
+# pinned plan that doesn't match the dashboard makes every Blueprint sync fail
+# (Render refuses to downgrade a paid database). On a brand-new Blueprint,
+# omitting it means Render's paid defaults, not the free tier.
 databases:
   - name: job-tracker-db
-    plan: free
     databaseName: job_tracker
     user: job_tracker
 
@@ -8,7 +12,6 @@ services:
   - type: web
     name: job-tracker-api
     runtime: python
-    plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     # preDeployCommand (the cleaner spot for migrations — runs once per deploy, before the new

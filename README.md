@@ -105,7 +105,7 @@ The Tailor page calls the Claude API directly — the rest of the app works with
 
 **Live:** frontend at [pipelinetrack.dev](https://pipelinetrack.dev) (a custom domain connected through Vercel — see step 4 below; the original `.vercel.app` URL still works too), backend at `https://job-tracker-api-lf4j.onrender.com`. Both auto-deploy on every push to `main` now that they're connected — no separate CI/CD pipeline needed.
 
-Backend (FastAPI + Postgres) on **Render**, frontend (static Vite build) on **Vercel**. The steps below are what it took to set this up from scratch — kept here in case you ever need to redeploy on a new account (Render/Vercel project deleted, forking this repo, etc.). (Check current Render/Vercel pricing before relying on the free tiers — limits change.)
+Backend (FastAPI + Postgres) on **Render**, frontend (static Vite build) on **Vercel**. The steps below are what it took to set this up from scratch — kept here in case you ever need to redeploy on a new account (Render/Vercel project deleted, forking this repo, etc.). (`render.yaml` deliberately sets no `plan`, so a fresh Blueprint gets Render's paid defaults — currently a 0.5 CPU / 512 MB web service and a 256 MB Postgres instance, which don't sleep or expire. Pick plans in the dashboard instead if you want the free tier, and check current pricing either way.)
 
 **Order matters.** Backend and frontend each need to know the other's URL (CORS + OAuth redirect target on one side, API base URL on the other), and neither exists until you deploy it — so: deploy the backend first, deploy the frontend pointing at it, then circle back and update the backend with the frontend's real URL.
 
