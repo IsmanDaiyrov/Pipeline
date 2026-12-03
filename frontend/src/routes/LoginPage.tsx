@@ -87,6 +87,11 @@ export function LoginPage() {
             Sign up
           </Link>
         </p>
+        <p className="mt-4 text-center text-xs text-ink/40">
+          <Link to="/privacy" className="hover:text-ink">
+            Privacy policy
+          </Link>
+        </p>
       </div>
     </div>
   );

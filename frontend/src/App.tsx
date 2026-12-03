@@ -11,6 +11,7 @@ import { DashboardPage } from './routes/DashboardPage'
 import { LandingPage } from './routes/LandingPage'
 import { LoginPage } from './routes/LoginPage'
 import { OAuthCallbackPage } from './routes/OAuthCallbackPage'
+import { PrivacyPage } from './routes/PrivacyPage'
 import { RegisterPage } from './routes/RegisterPage'
 import { ResumesPage } from './routes/ResumesPage'
 import { TailorPage } from './routes/TailorPage'
@@ -20,6 +21,7 @@ const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
   { path: '/register', element: <RegisterPage /> },
   { path: '/auth/callback', element: <OAuthCallbackPage /> },
+  { path: '/privacy', element: <PrivacyPage /> },
   {
     path: '/app',
     element: <RequireAuth />,

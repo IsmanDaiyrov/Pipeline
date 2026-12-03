@@ -230,6 +230,17 @@ export function LandingPage() {
           </div>
         </div>
       </section>
+
+      <footer className="border-t border-ink/10">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-8 text-sm text-ink/50">
+          <span>
+            Pipeline<span className="text-accent">.</span>
+          </span>
+          <Link to="/privacy" className="hover:text-ink">
+            Privacy policy
+          </Link>
+        </div>
+      </footer>
     </div>
   );
 }
