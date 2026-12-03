@@ -12,14 +12,18 @@ A one-stop portal for tracking job applications, replacing a spreadsheet-per-sea
 
 ## Local setup
 
-### 1. Database
+You need **Docker Desktop** (open and running — the database runs in it), **Python 3.11**, and **Node.js**. Each step below runs in its own terminal tab, starting from the project root folder, since the backend and frontend keep running.
+
+### First-time setup
+
+**1. Database**
 
 ```bash
 cp .env.example .env
 docker compose up -d postgres
 ```
 
-### 2. Backend
+**2. Backend**
 
 ```bash
 cd backend
@@ -33,7 +37,7 @@ uvicorn app.main:app --reload --port 8000
 
 API docs at http://localhost:8000/docs
 
-### 3. Frontend
+**3. Frontend**
 
 ```bash
 cd frontend
@@ -43,6 +47,32 @@ npm run dev
 ```
 
 App at http://localhost:5173
+
+### Running it again later
+
+Once set up, it's three commands — open Docker Desktop first, then one terminal tab each, from the project root:
+
+```bash
+docker compose up -d postgres
+```
+
+```bash
+cd backend && source venv/bin/activate && uvicorn app.main:app --reload --port 8000
+```
+
+```bash
+cd frontend && npm run dev
+```
+
+After pulling new changes, also run `alembic upgrade head` (in `backend/`, with the venv active) if there are new migrations, and `pip install -r requirements.txt -r requirements-dev.txt` / `npm install` if dependencies changed.
+
+The local database is separate from production — register a local account at http://localhost:5173/register.
+
+### Troubleshooting
+
+- **`Cannot connect to the Docker daemon`** — Docker Desktop isn't running. Open it and wait for it to finish starting.
+- **`uvicorn: command not found` after moving or renaming the project folder** — Python venvs hardcode their own absolute path, so a moved venv breaks. Recreate it: in `backend/`, run `rm -rf venv`, then the `python3.11 -m venv venv` through `pip install` lines above. (`docker-compose.yml` pins its project name, so the database itself survives a rename.)
+- **`Address already in use` on port 8000 or 5173** — a backend or frontend is already running somewhere else, like another terminal or editor. Find it with `lsof -i :8000` (or `:5173`) and stop it, or just use the one that's already running.
 
 ## OAuth setup (optional for local dev)
 
