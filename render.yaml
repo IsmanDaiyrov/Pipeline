@@ -53,7 +53,7 @@ services:
       - key: GITHUB_CLIENT_SECRET
         sync: false
       - key: AWS_REGION
-        value: us-east-1
+        value: us-east-2
       - key: AWS_ACCESS_KEY_ID
         sync: false
       - key: AWS_SECRET_ACCESS_KEY
